@@ -75,3 +75,8 @@ segmentation:
   plateau_threshold_ratio: 0.90    # 90% of peak marks the steady hold region
   plateau_margin_ratio: 0.15       # Trim 15% off each edge of the plateau to avoid ramp transitions
   min_plateau_duration_s: 1.0      # Require at least 1.0 s of usable core plateau
+
+# Test-retest reliability settings used by src/reliability.py
+reliability:
+  confidence_z: 1.96               # 95% multiplier for Bland-Altman LoA and MDC95
+  min_complete_pairs: 3            # Minimum complete multi-session sets required to compute ICC
