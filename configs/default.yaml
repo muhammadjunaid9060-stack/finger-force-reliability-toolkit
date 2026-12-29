@@ -1,0 +1,59 @@
+# Settings for finger-force-reliability-toolkit
+# Changing a value here updates the whole pipeline without editing Python code.
+
+project:
+  name: finger-force-reliability-toolkit
+  random_seed: 42
+  data_dir: data/synthetic
+  figures_dir: docs/figures
+
+acquisition:
+  sampling_rate_hz: 100
+  rest_start_s: 2.0
+  ramp_up_s: 2.0
+  plateau_s: 4.0
+  ramp_down_s: 2.0
+  rest_end_s: 2.0
+  sensor_limit_N: 30.0
+  digits:
+    - Thumb
+    - Index
+    - Middle
+    - Ring
+    - Little
+
+simulation:
+  n_subjects: 12
+  sessions:
+    - S1
+    - S2
+    - S3
+  # Base target peak force (N) per digit for single-digit submaximal contractions
+  base_force_N:
+    Thumb: 22.0
+    Index: 15.0
+    Middle: 16.0
+    Ring: 12.0
+    Little: 9.0
+  # Multi-digit force deficit: individual fingers produce ~80% of single-digit force when pressing together
+  multi_digit_factor: 0.80
+  # Single-digit and multi-digit isometric tasks
+  tasks:
+    single_thumb: [Thumb]
+    single_index: [Index]
+    single_middle: [Middle]
+    single_ring: [Ring]
+    single_little: [Little]
+    multi_pinch: [Thumb, Index]
+    multi_tripod: [Thumb, Index, Middle]
+    multi_power_grip: [Thumb, Index, Middle, Ring, Little]
+  # Fraction of trials that get an intentional sensor glitch (for testing our QC module)
+  glitch_probability: 0.15
+  # Small systematic shift per session (N) so Bland-Altman plots show realistic bias
+  session_bias_N:
+    S1: 0.0
+    S2: 0.5
+    S3: -0.2
+  # Baseline electronic noise (N) + signal-dependent motor noise (fraction of current force)
+  baseline_noise_std_N: 0.12
+  motor_noise_cv: 0.025
