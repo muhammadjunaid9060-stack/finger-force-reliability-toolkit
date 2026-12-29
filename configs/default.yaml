@@ -57,3 +57,13 @@ simulation:
   # Baseline electronic noise (N) + signal-dependent motor noise (fraction of current force)
   baseline_noise_std_N: 0.12
   motor_noise_cv: 0.025
+
+# Quality-control (QC) thresholds used by src/qc.py
+qc:
+  min_signal_std_N: 0.05           # Below this = flatline / disconnected sensor
+  max_baseline_offset_N: 1.0       # |mean force during starting rest| above this = not zeroed
+  max_baseline_drift_N: 1.0        # |end rest - start rest| above this = linear drift
+  max_baseline_noise_std_N: 0.50   # Detrended noise std during starting rest above this = high noise
+  min_snr_db: 26.0                 # Signal-to-noise ratio (dB) below this = poor signal quality
+  clip_tolerance_ratio: 0.999      # Flag samples at >= 99.9% of sensor_limit_N (i.e. >= 29.97 N)
+  max_clipped_fraction: 0.02       # Flag if >= 2% of samples hit the sensor limit
